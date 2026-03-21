@@ -17,7 +17,7 @@ export default async function TopMenu() {
 
       <div className="flex items-center h-full !gap-4 !mx-5">
         <TopMenuItem title="บริษัท" pageRef="/companies" />
-        <TopMenuItem title="จองคิวสัมภาษณ์" pageRef="/booking" />
+        <TopMenuItem title="คิวสัมภาษณ์ที่จองไว้" pageRef="/myregistrations" />
         {session ? (
           <>
             <Link
