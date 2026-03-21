@@ -1,5 +1,5 @@
 export default async function getMyRegistrations(token: string) {
-    const response = await fetch(`https://be-project-68-dbraja.vercel.app/api/v1/registrations/`, {
+    const response = await fetch(`${process.env.BACKEND_URL}/api/v1/registrations/`, {
         method: "GET",
         headers: {
             "Content-Type": "application/json",

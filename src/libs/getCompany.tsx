@@ -1,5 +1,5 @@
 export default async function getCompany(id: string) {
-    const response = await fetch(`https://be-project-68-dbraja.vercel.app/api/v1/companies/${id}`, {
+    const response = await fetch(`${process.env.BACKEND_URL}/api/v1/companies/${id}`, {
         method: "GET",
         headers: {
             "Content-Type": "application/json",

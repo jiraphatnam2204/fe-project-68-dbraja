@@ -1,5 +1,5 @@
 export default async function updateRegistration(token: string, registrationId: string, apptDate: string) {
-    const response = await fetch(`https://be-project-68-dbraja.vercel.app/api/v1/registrations/${registrationId}`, {
+    const response = await fetch(`${process.env.BACKEND_URL}/api/v1/registrations/${registrationId}`, {
         method: "PUT",
         headers: {
             "Content-Type": "application/json",
