@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import userRegister from "@/libs/userRegister";
-
+import LoginRequired from "@/components/LoginRequired";
 
 export default function Register() {
     const [name, setName] = useState("");
