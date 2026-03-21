@@ -68,13 +68,13 @@ export default function CompanyCard({ company }: { company: Company }) {
                         href={`/companies/${company._id}`}
                         className="flex-1 text-center text-sm font-medium text-orange-600 border border-orange-300 py-2 rounded-xl hover:bg-orange-50 transition-colors"
                     >
-                        ดูข้อมูล
+                        Info
                     </Link>
                     <Link
                         href={`/companies/${company._id}/register`}
                         className="flex-1 text-center text-sm font-semibold text-white bg-orange-500 py-2 rounded-xl hover:bg-orange-600 transition-colors shadow-sm"
                     >
-                        สมัครเลย
+                        Apply
                     </Link>
                 </div>
             </div>

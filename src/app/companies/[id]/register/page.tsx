@@ -5,7 +5,6 @@ import { useSession } from "next-auth/react";
 import Link from "next/link";
 import createRegistration from "@/libs/createRegistration";
 import LoginRequired from "@/components/LoginRequired";
-
 interface Props {
     params: Promise<{ id: string }>;
 }

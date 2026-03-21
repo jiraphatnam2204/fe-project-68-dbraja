@@ -33,7 +33,7 @@ export default async function CompaniesPage() {
                         Job Fair 2022
                     </span>
                     <h1 className="text-4xl font-extrabold text-gray-900 mb-3">
-                        บริษัทที่ร่วมงาน
+                        Companies
                     </h1>
                     <div className="mt-4 h-1 w-16 bg-orange-400 rounded-full mx-auto" />
                 </div>

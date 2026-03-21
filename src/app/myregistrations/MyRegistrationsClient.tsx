@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import deleteRegistration from "@/libs/deleteRegistration";
+import updateRegistration from "@/libs/updateRegistration";
 
 interface Props {
     registrations: any[];
@@ -12,7 +13,13 @@ export default function MyRegistrationsClient({ registrations: initial, token }:
     const [registrations, setRegistrations] = useState(initial);
     const [cancelingId, setCancelingId] = useState<string | null>(null);
     const [confirmId, setConfirmId] = useState<string | null>(null);
+    const [editingId, setEditingId] = useState<string | null>(null);
+    const [editDate, setEditDate] = useState("");
+    const [updatingId, setUpdatingId] = useState<string | null>(null);
     const [error, setError] = useState<string | null>(null);
+
+    const minDate = "2022-05-11";
+    const maxDate = "2022-05-13";
 
     const handleCancel = async (id: string) => {
         setCancelingId(id);
@@ -28,10 +35,37 @@ export default function MyRegistrationsClient({ registrations: initial, token }:
         }
     };
 
+    const handleEditStart = (reg: any) => {
+        const current = reg.apptDate ?? "";
+        setEditDate(current ? current.split("T")[0] : "");
+        setEditingId(reg._id);
+    };
+
+    const handleUpdate = async (id: string) => {
+        if (!editDate) return;
+        setUpdatingId(id);
+        setError(null);
+        try {
+            const updated = await updateRegistration(token, id, editDate);
+            setRegistrations((prev) =>
+                prev.map((r) =>
+                    r._id === id
+                        ? { ...r, bookingDate: updated.data?.bookingDate ?? editDate }
+                        : r
+                )
+            );
+            setEditingId(null);
+        } catch (err: any) {
+            setError(err.message || "ไม่สามารถอัปเดตได้ กรุณาลองอีกครั้ง");
+        } finally {
+            setUpdatingId(null);
+        }
+    };
+
     const formatDate = (dateStr: string) => {
         if (!dateStr) return "-";
         try {
-            return new Date(dateStr).toLocaleDateString("th-TH", {
+            return new Date(dateStr).toLocaleDateString("en-GB", {
                 year: "numeric",
                 month: "long",
                 day: "numeric",
@@ -53,9 +87,7 @@ export default function MyRegistrationsClient({ registrations: initial, token }:
                             </svg>
                         </div>
                         <h3 className="text-lg font-bold text-gray-900 mb-2">ยืนยันการยกเลิก?</h3>
-                        <p className="text-gray-500 text-sm mb-6">
-                            คุณต้องการยกเลิกการสมัครนี้ใช่ไหม? การกระทำนี้ไม่สามารถเลิกทำได้
-                        </p>
+                        <p className="text-gray-500 text-sm mb-6">การกระทำนี้ไม่สามารถเลิกทำได้</p>
                         <div className="flex gap-3">
                             <button
                                 onClick={() => setConfirmId(null)}
@@ -82,10 +114,7 @@ export default function MyRegistrationsClient({ registrations: initial, token }:
                 <span className="text-sm text-gray-500">
                     ทั้งหมด <span className="font-bold text-orange-600">{registrations.length}</span> รายการ
                 </span>
-                <Link
-                    href="/companies"
-                    className="text-sm text-orange-600 font-medium hover:text-orange-700 transition-colors"
-                >
+                <Link href="/companies" className="text-sm text-orange-600 font-medium hover:text-orange-700 transition-colors">
                     + สมัครบริษัทเพิ่ม
                 </Link>
             </div>
@@ -104,7 +133,8 @@ export default function MyRegistrationsClient({ registrations: initial, token }:
                     const companyName = company.name ?? reg.companyName ?? "บริษัทไม่ระบุ";
                     const companyBusiness = company.business ?? "";
                     const companyProvince = company.province ?? "";
-                    const bookingDate = reg.bookingDate ?? reg.date ?? "";
+                    const bookingDate = reg.apptDate ?? "";
+                    const isEditing = editingId === reg._id;
 
                     return (
                         <div
@@ -118,7 +148,6 @@ export default function MyRegistrationsClient({ registrations: initial, token }:
                                 <div className="flex-1 p-5">
                                     <div className="flex items-start justify-between gap-3">
                                         <div className="flex-1 min-w-0">
-                                            {/* Number badge */}
                                             <div className="flex items-center gap-2 mb-1">
                                                 <span className="text-xs bg-orange-100 text-orange-600 font-bold px-2 py-0.5 rounded-full">
                                                     #{index + 1}
@@ -128,27 +157,63 @@ export default function MyRegistrationsClient({ registrations: initial, token }:
                                                 )}
                                             </div>
 
-                                            <h3 className="text-base font-bold text-gray-900 leading-snug mb-1 truncate">
+                                            <h3 className="text-base font-bold text-gray-900 leading-snug mb-2 truncate">
                                                 {companyName}
                                             </h3>
 
-                                            <div className="flex flex-wrap gap-3 mt-2">
-                                                {companyProvince && (
-                                                    <span className="flex items-center gap-1 text-xs text-gray-400">
-                                                        <svg className="w-3.5 h-3.5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0L6.343 16.657a8 8 0 1111.314 0z" />
-                                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                                                        </svg>
-                                                        {companyProvince}
-                                                    </span>
-                                                )}
-                                                {bookingDate && (
-                                                    <span className="flex items-center gap-1 text-xs text-gray-400">
-                                                        <svg className="w-3.5 h-3.5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            {companyProvince && (
+                                                <span className="flex items-center gap-1 text-xs text-gray-400 mb-2">
+                                                    <svg className="w-3.5 h-3.5 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0L6.343 16.657a8 8 0 1111.314 0z" />
+                                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                                    </svg>
+                                                    {companyProvince}
+                                                </span>
+                                            )}
+
+                                            {/* Booking Date Section */}
+                                            <div className="mt-2 pt-2 border-t border-orange-50">
+                                                {isEditing ? (
+                                                    <div className="flex items-center gap-2">
+                                                        <input
+                                                            type="date"
+                                                            min={minDate}
+                                                            max={maxDate}
+                                                            value={editDate}
+                                                            onChange={(e) => setEditDate(e.target.value)}
+                                                            className="border border-orange-300 rounded-lg px-3 py-1.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-orange-300 transition"
+                                                        />
+                                                        <button
+                                                            onClick={() => handleUpdate(reg._id)}
+                                                            disabled={updatingId === reg._id}
+                                                            className="bg-orange-500 text-white text-xs font-semibold px-3 py-1.5 rounded-lg hover:bg-orange-600 disabled:opacity-60 transition-colors flex items-center gap-1"
+                                                        >
+                                                            {updatingId === reg._id ? (
+                                                                <span className="animate-spin rounded-full h-3 w-3 border-2 border-white border-t-transparent" />
+                                                            ) : "บันทึก"}
+                                                        </button>
+                                                        <button
+                                                            onClick={() => setEditingId(null)}
+                                                            className="text-gray-400 text-xs hover:text-gray-600 transition-colors"
+                                                        >
+                                                            ยกเลิก
+                                                        </button>
+                                                    </div>
+                                                ) : (
+                                                    <div className="flex items-center gap-2">
+                                                        <svg className="w-3.5 h-3.5 text-orange-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                                                         </svg>
-                                                        {formatDate(bookingDate)}
-                                                    </span>
+                                                        <span className="text-xs text-gray-600 font-medium">
+                                                            {formatDate(bookingDate)}
+                                                        </span>
+                                                        <button
+                                                            onClick={() => handleEditStart(reg)}
+                                                            className="text-xs text-orange-500 hover:text-orange-700 underline transition-colors ml-1"
+                                                        >
+                                                            แก้ไข
+                                                        </button>
+                                                    </div>
                                                 )}
                                             </div>
                                         </div>

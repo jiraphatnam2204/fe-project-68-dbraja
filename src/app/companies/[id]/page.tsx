@@ -25,7 +25,7 @@ export default async function CompanyDetailPage({ params }: Props) {
                     <div className="text-5xl mb-4">⚠️</div>
                     <p className="text-red-500 font-medium mb-4">{error || "ไม่พบข้อมูลบริษัท"}</p>
                     <Link href="/companies" className="text-orange-600 underline text-sm">
-                        ← กลับไปหน้าบริษัท
+                        ← Back to Companies
                     </Link>
                 </div>
             </div>
@@ -33,12 +33,12 @@ export default async function CompanyDetailPage({ params }: Props) {
     }
 
     const fields = [
-        { label: "ประเภทธุรกิจ", value: company.business, icon: "🏭" },
-        { label: "ที่อยู่", value: company.address, icon: "📍" },
-        { label: "จังหวัด", value: company.province, icon: "🗺️" },
-        { label: "รหัสไปรษณีย์", value: company.postalcode, icon: "📮" },
-        { label: "เบอร์โทรศัพท์", value: company.tel, icon: "📞" },
-        { label: "เว็บไซต์", value: company.website, icon: "🌐" },
+        { label: "Business", value: company.business, icon: "🏭" },
+        { label: "Address", value: company.address, icon: "📍" },
+        { label: "Province", value: company.province, icon: "🗺️" },
+        { label: "Postalcode", value: company.postalcode, icon: "📮" },
+        { label: "Phone", value: company.tel, icon: "📞" },
+        { label: "Website", value: company.website, icon: "🌐" },
     ].filter((f) => f.value);
 
     return (
@@ -53,7 +53,7 @@ export default async function CompanyDetailPage({ params }: Props) {
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                         </svg>
-                        กลับไปรายการบริษัท
+                        Back to Companies
                     </Link>
                 </div>
 
@@ -114,7 +114,7 @@ export default async function CompanyDetailPage({ params }: Props) {
                                 href={`/companies/${id}/register`}
                                 className="block w-full text-center bg-orange-500 text-white font-semibold py-3 rounded-xl hover:bg-orange-600 transition-colors shadow-sm text-sm"
                             >
-                                สมัครเข้าร่วมบริษัทนี้ →
+                                Apply to this company →
                             </Link>
                         </div>
                     </div>
