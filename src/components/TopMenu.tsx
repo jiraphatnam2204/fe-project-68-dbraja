@@ -18,7 +18,7 @@ export default async function TopMenu() {
 
       <div className="!mx-5 flex h-full items-center !gap-4">
         <TopMenuItem title="Companies" pageRef="/companies" />
-        <TopMenuItem title="My Bookings" pageRef="/myregistrations" />
+        <TopMenuItem title="My Bookings" pageRef="/booking" />
         {session ? (
           <>
             <Link
