@@ -23,18 +23,21 @@ A modern, full-stack web application designed for online job fairs, allowing can
 ## 📦 Installation
 
 1.  **Clone the repository:**
+
     ```bash
     git clone <repository-url>
     cd job-fair-app
     ```
 
 2.  **Install dependencies:**
+
     ```bash
     npm install
     ```
 
 3.  **Set up environment variables:**
     Create a `.env.local` file in the root directory and add the following:
+
     ```env
     NEXTAUTH_URL=http://localhost:3000
     NEXTAUTH_SECRET=your_nextauth_secret
@@ -62,3 +65,5 @@ A modern, full-stack web application designed for online job fairs, allowing can
 - `src/providers`: React Context providers (NextAuth, Redux).
 - `src/types`: TypeScript type definitions.
 - `src/config`: Application configuration and constants.
+
+[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/ZoerMYa3)
