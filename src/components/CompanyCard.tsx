@@ -79,13 +79,13 @@ export default function CompanyCard({ company }: { company: Company }) {
 
         <div className="mt-4 flex gap-2">
           <Link
-            href={`/companies/${company._id}`}
+            href={`/company/${company._id}`}
             className="flex-1 rounded-xl border border-orange-300 py-2 text-center text-sm font-medium text-orange-600 transition-colors hover:bg-orange-50"
           >
             Info
           </Link>
           <Link
-            href={`/companies/${company._id}/register`}
+            href={`/company/${company._id}/book`}
             className="flex-1 rounded-xl bg-orange-500 py-2 text-center text-sm font-semibold text-white shadow-sm transition-colors hover:bg-orange-600"
           >
             Apply

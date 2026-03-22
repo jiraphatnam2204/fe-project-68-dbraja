@@ -26,9 +26,6 @@ export default function MyRegistrationsClient({
   const minDate = APP_CONFIG.BOOKING.MIN_DATE;
   const maxDate = APP_CONFIG.BOOKING.MAX_DATE;
 
-  // console.log('User Name in MyRegistrationsClient:', userName);
-  console.log('Registrations in MyRegistrationsClient:', registrations);
-
   const handleCancel = async (id: string) => {
     setCancelingId(id);
     setError(null);

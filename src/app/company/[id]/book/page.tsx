@@ -59,7 +59,7 @@ export default function RegisterCompanyPage({ params }: Props) {
   }
 
   if (status === 'unauthenticated') {
-    return <LoginRequired callbackUrl={`/companies/${id}/register`} />;
+    return <LoginRequired callbackUrl={`/company/${id}/book`} />;
   }
 
   return (
@@ -68,7 +68,7 @@ export default function RegisterCompanyPage({ params }: Props) {
         {/* Back */}
         <div className="mb-6 pt-8">
           <Link
-            href={`/companies/${id}`}
+            href={`/company/${id}`}
             className="inline-flex items-center gap-2 text-sm font-medium text-orange-600 transition-colors hover:text-orange-700"
           >
             <svg
@@ -114,13 +114,13 @@ export default function RegisterCompanyPage({ params }: Props) {
               </p>
               <div className="flex flex-col gap-2">
                 <button
-                  onClick={() => router.push('/myregistrations')}
+                  onClick={() => router.push('/my-bookings')}
                   className="w-full rounded-xl bg-orange-500 py-3 text-sm font-semibold text-white transition-colors hover:bg-orange-600"
                 >
                   View My Bookings
                 </button>
                 <button
-                  onClick={() => router.push('/companies')}
+                  onClick={() => router.push('/company')}
                   className="w-full rounded-xl border border-orange-300 py-3 text-sm font-medium text-orange-600 transition-colors hover:bg-orange-50"
                 >
                   Back to Companies

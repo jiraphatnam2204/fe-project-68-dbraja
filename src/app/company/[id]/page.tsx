@@ -27,7 +27,7 @@ export default async function CompanyDetailPage({ params }: Props) {
           <p className="mb-4 font-medium text-red-500">
             {error || 'Company information not found'}
           </p>
-          <Link href="/companies" className="text-sm text-orange-600 underline">
+          <Link href="/company" className="text-sm text-orange-600 underline">
             ← Back to Companies
           </Link>
         </div>
@@ -50,7 +50,7 @@ export default async function CompanyDetailPage({ params }: Props) {
         {/* Back */}
         <div className="mb-6 pt-8">
           <Link
-            href="/companies"
+            href="/company"
             className="inline-flex items-center gap-2 text-sm font-medium text-orange-600 transition-colors hover:text-orange-700"
           >
             <svg
@@ -128,7 +128,7 @@ export default async function CompanyDetailPage({ params }: Props) {
             {/* CTA */}
             <div className="mt-8 border-t border-orange-100 pt-6">
               <Link
-                href={`/companies/${id}/register`}
+                href={`/company/${id}/book`}
                 className="block w-full rounded-xl bg-orange-500 py-3 text-center text-sm font-semibold text-white shadow-sm transition-colors hover:bg-orange-600"
               >
                 Apply to this company →

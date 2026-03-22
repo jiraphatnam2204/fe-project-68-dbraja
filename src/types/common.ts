@@ -36,3 +36,14 @@ export interface AuthResponse {
   data?: UserProfile;
   token?: string;
 }
+
+export interface CompanyStat {
+  numRegistrations: number;
+  companyName: string;
+}
+
+export interface RegistrationStats {
+  success: boolean;
+  totalRegistrations: number;
+  companyStats: CompanyStat[];
+}

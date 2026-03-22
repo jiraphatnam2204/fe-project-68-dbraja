@@ -10,7 +10,7 @@ export default async function MyRegistrationsPage() {
   const session = await getServerSession(authOptions);
 
   if (!session) {
-    return <LoginRequired callbackUrl="/myregistrations" />;
+    return <LoginRequired callbackUrl="/my-bookings" />;
   }
 
   let registrations: Registration[] = [];
@@ -58,7 +58,7 @@ export default async function MyRegistrationsPage() {
               You haven't booked any companies yet.
             </p>
             <Link
-              href="/companies"
+              href="/company"
               className="inline-block rounded-xl bg-orange-500 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-orange-600"
             >
               View Participating Companies →

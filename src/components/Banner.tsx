@@ -15,12 +15,12 @@ export default function Banner() {
             required.
           </p>
           <div className="flex justify-center !gap-4">
-            <Link href="/companies">
+            <Link href="/company">
               <button className="rounded-full bg-orange-600 !px-8 !py-3 font-semibold text-white shadow-lg transition hover:bg-orange-700">
                 View Participating Companies
               </button>
             </Link>
-            <Link href="/booking">
+            <Link href="/my-bookings">
               <button className="rounded-full border border-orange-600 bg-white !px-8 !py-3 font-semibold text-orange-600 shadow-sm transition hover:bg-orange-50">
                 Book an Interview
               </button>
