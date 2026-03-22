@@ -25,6 +25,12 @@ export default async function CompaniesPage() {
           <h1 className="mb-3 text-4xl font-extrabold text-gray-900">
             Companies
           </h1>
+          {!error && companies.length > 0 && (
+            <p className="mt-2 text-lg font-medium text-gray-600">
+              Discover {companies.length} amazing{' '}
+              {companies.length === 1 ? 'company' : 'companies'}
+            </p>
+          )}
           <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-orange-400" />
         </div>
 
