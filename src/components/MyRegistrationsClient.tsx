@@ -140,7 +140,7 @@ export default function MyRegistrationsClient({
           items
         </span>
         <Link
-          href="/companies"
+          href="/company"
           className="text-sm font-medium text-orange-600 transition-colors hover:text-orange-700"
         >
           + Book more companies
@@ -171,9 +171,9 @@ export default function MyRegistrationsClient({
               : reg.user;
 
           const registrantName =
-            typeof reg.user === 'object' && reg.user !== null
+            (typeof reg.user === 'object' && reg.user !== null
               ? reg.user.name
-              : null;
+              : null) || 'Unknown User';
 
           return (
             <div

@@ -27,18 +27,35 @@ export default async function MyRegistrationsPage() {
   return (
     <div className="min-h-screen bg-orange-50 px-4 pt-[70px] pb-16">
       <div className="mx-auto max-w-3xl">
-        {/* Header */}
-        <div className="py-10">
-          <span className="mb-3 inline-block rounded-full bg-orange-100 px-4 py-1.5 text-xs font-semibold tracking-widest text-orange-600 uppercase">
-            My Account
-          </span>
-          <h1 className="mb-1 text-3xl font-extrabold text-gray-900">
-            My Bookings
-          </h1>
-          <p className="text-sm text-gray-400">
-            List of companies you have booked for Job Fair
-          </p>
-          <div className="mt-4 h-1 w-12 rounded-full bg-orange-400" />
+        {/* User Profile Info */}
+        <div className="pt-10 pb-2">
+          <div className="flex items-center gap-5">
+            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-orange-500 text-2xl font-bold text-white shadow-lg shadow-orange-200">
+              {session.user.name?.[0] || 'U'}
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <h1 className="text-2xl font-extrabold text-gray-900">
+                  {session.user.name}
+                </h1>
+                <span className="rounded-full bg-orange-100 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-orange-600 uppercase">
+                  {session.user.role}
+                </span>
+              </div>
+              <p className="text-sm font-medium text-gray-500">
+                {session.user.email}
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-6 flex items-baseline justify-between border-b border-orange-100 pb-3">
+            <div>
+              <h2 className="text-xl font-bold text-gray-800">My Bookings</h2>
+              <p className="text-xs text-gray-400">
+                List of companies you have booked for Job Fair
+              </p>
+            </div>
+          </div>
         </div>
 
         {/* Error */}
@@ -71,7 +88,6 @@ export default async function MyRegistrationsPage() {
           <MyRegistrationsClient
             registrations={registrations}
             token={session.user.token}
-            userName={session.user.name ?? 'User'}
           />
         )}
       </div>
