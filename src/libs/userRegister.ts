@@ -6,8 +6,9 @@ export default async function userRegister(
   userEmail: string,
   userPassword: string
 ) {
+  const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || process.env.BACKEND_URL;
   const response = await fetch(
-    `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/v1/auth/register`,
+    `${backendUrl}/api/v1/auth/register`,
     {
       method: 'POST',
       headers: {
@@ -25,7 +26,7 @@ export default async function userRegister(
   if (!response.ok) {
     await handleResponseError(
       response,
-      'Email or Phone number already exists.'
+      'Failed to create account. Please try again.'
     );
   }
 

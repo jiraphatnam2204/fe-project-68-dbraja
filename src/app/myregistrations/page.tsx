@@ -2,7 +2,7 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/app/api/auth/[...nextauth]/authOptions';
 import getMyRegistrations from '@/libs/getMyRegistrations';
 import Link from 'next/link';
-import MyRegistrationsClient from './MyRegistrationsClient';
+import MyRegistrationsClient from '@/components/MyRegistrationsClient';
 import LoginRequired from '@/components/LoginRequired';
 import { Registration } from '@/types/common';
 
@@ -71,6 +71,7 @@ export default async function MyRegistrationsPage() {
           <MyRegistrationsClient
             registrations={registrations}
             token={session.user.token}
+            userName={session.user.name ?? 'User'}
           />
         )}
       </div>

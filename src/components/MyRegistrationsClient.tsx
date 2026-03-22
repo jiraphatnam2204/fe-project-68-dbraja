@@ -9,11 +9,13 @@ import { APP_CONFIG } from '@/config/constants';
 interface Props {
   registrations: Registration[];
   token: string;
+  userName: string;
 }
 
 export default function MyRegistrationsClient({
   registrations: initial,
   token,
+  userName,
 }: Props) {
   const [registrations, setRegistrations] = useState<Registration[]>(initial);
   const [cancelingId, setCancelingId] = useState<string | null>(null);
@@ -25,6 +27,9 @@ export default function MyRegistrationsClient({
 
   const minDate = APP_CONFIG.BOOKING.MIN_DATE;
   const maxDate = APP_CONFIG.BOOKING.MAX_DATE;
+
+  // console.log('User Name in MyRegistrationsClient:', userName);
+  console.log('Registrations in MyRegistrationsClient:', registrations);
 
   const handleCancel = async (id: string) => {
     setCancelingId(id);
@@ -165,6 +170,16 @@ export default function MyRegistrationsClient({
           const bookingDate = reg.apptDate ?? '';
           const isEditing = editingId === reg._id;
 
+          const registrantId =
+            typeof reg.user === 'object' && reg.user !== null
+              ? reg.user._id || reg.user.id
+              : reg.user;
+
+          const registrantName =
+            typeof reg.user === 'object' && reg.user !== null
+              ? reg.user.name
+              : null;
+
           return (
             <div
               key={reg._id}
@@ -192,8 +207,33 @@ export default function MyRegistrationsClient({
                         {companyName}
                       </h3>
 
-                      {companyProvince && (
-                        <span className="mb-2 flex items-center gap-1 text-xs text-gray-400">
+                      <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1">
+                        {companyProvince && (
+                          <span className="flex items-center gap-1 text-xs text-gray-400">
+                            <svg
+                              className="h-3.5 w-3.5 text-orange-400"
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0L6.343 16.657a8 8 0 1111.314 0z"
+                              />
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                              />
+                            </svg>
+                            {companyProvince}
+                          </span>
+                        )}
+
+                        <span className="flex items-center gap-1 text-xs text-gray-400">
                           <svg
                             className="h-3.5 w-3.5 text-orange-400"
                             fill="none"
@@ -204,18 +244,24 @@ export default function MyRegistrationsClient({
                               strokeLinecap="round"
                               strokeLinejoin="round"
                               strokeWidth={2}
-                              d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0L6.343 16.657a8 8 0 1111.314 0z"
-                            />
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                              d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
                             />
                           </svg>
-                          {companyProvince}
+                          <span className="font-semibold text-gray-600">
+                            {registrantName ? (
+                              <span>
+                                {registrantName} (
+                                <span className="text-[10px] text-gray-400">
+                                  {registrantId}
+                                </span>
+                                )
+                              </span>
+                            ) : (
+                              `User ID: ${registrantId || 'Unknown ID'}`
+                            )}
+                          </span>
                         </span>
-                      )}
+                      </div>
 
                       {/* Booking Date Section */}
                       <div className="mt-2 border-t border-orange-50 pt-2">

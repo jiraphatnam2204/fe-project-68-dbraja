@@ -5,8 +5,9 @@ export default async function updateRegistration(
   registrationId: string,
   apptDate: string
 ) {
+  const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || process.env.BACKEND_URL;
   const response = await fetch(
-    `${process.env.BACKEND_URL}/api/v1/registrations/${registrationId}`,
+    `${backendUrl}/api/v1/registrations/${registrationId}`,
     {
       method: 'PUT',
       headers: {
