@@ -9,13 +9,11 @@ import { APP_CONFIG } from '@/config/constants';
 interface Props {
   registrations: Registration[];
   token: string;
-  userName: string;
 }
 
 export default function MyRegistrationsClient({
   registrations: initial,
   token,
-  userName,
 }: Props) {
   const [registrations, setRegistrations] = useState<Registration[]>(initial);
   const [cancelingId, setCancelingId] = useState<string | null>(null);
@@ -249,13 +247,12 @@ export default function MyRegistrationsClient({
                           </svg>
                           <span className="font-semibold text-gray-600">
                             {registrantName ? (
-                              <span>
-                                {registrantName} (
-                                <span className="text-[10px] text-gray-400">
-                                  {registrantId}
+                              <>
+                                {registrantName}{' '}
+                                <span className="text-xs font-normal text-gray-400">
+                                  ({registrantId})
                                 </span>
-                                )
-                              </span>
+                              </>
                             ) : (
                               `User ID: ${registrantId || 'Unknown ID'}`
                             )}
