@@ -1,55 +1,73 @@
-import Link from "next/link";
+import Link from 'next/link';
 
 export default function Banner() {
-    return (
-        <div className="min-h-screen bg-white">
-            <section className="bg-orange-100 !py-20 !px-4 text-center">
-                <div className="max-w-4xl !mx-auto !mt-10">
-                <h1 className="text-5xl font-extrabold text-gray-900 !mb-6 tracking-tight">
-                    ปลดล็อกโอกาสทำงานกับบริษัทชั้นนำ <br className="hidden md:block" /> ในรูปแบบ 
-                    <span className="text-orange-600"> Online Job Fair</span>
-                </h1>
-                <p className="text-xl text-gray-600 !mb-10">
-                    สัมภาษณ์สดผ่านวิดีโอคอลกับ HR โดยตรง สะดวก รวดเร็ว ไม่ต้องเดินทาง
-                </p>
-                <div className="flex justify-center !gap-4">
-                    <Link href="/companies">
-                    <button className="bg-orange-600 text-white !px-8 !py-3 rounded-full font-semibold hover:bg-orange-700 transition shadow-lg">
-                        ดูบริษัทที่เข้าร่วม
-                    </button>
-                    </Link>
-                    <Link href="/booking">
-                    <button className="bg-white text-orange-600 border border-orange-600 !px-8 !py-3 rounded-full font-semibold hover:bg-orange-50 transition shadow-sm">
-                        จองคิวสัมภาษณ์
-                    </button>
-                    </Link>
-                </div>
-                </div>
-            </section>
-            <section className="!py-20 !px-4 bg-gray-50">
-                <div className="max-w-6xl !mx-auto text-center">
-                    <h2 className="text-3xl font-bold text-gray-900 !mb-12">เข้าร่วมงานง่ายๆ ใน 3 ขั้นตอน</h2>
-                    <div className="grid md:grid-cols-3 gap-8">
-                        <div className="bg-white !p-8 rounded-xl shadow-sm border border-gray-100">
-                        <div className="w-12 h-12 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center text-xl font-bold !mx-auto !mb-4">1</div>
-                        <h3 className="text-xl font-semibold !mb-2">ลงทะเบียน</h3>
-                        <p className="text-gray-600">สร้างบัญชีผู้ใช้และกรอกข้อมูลโปรไฟล์ของคุณให้พร้อม</p>
-                        </div>
-
-                        <div className="bg-white !p-8 rounded-xl shadow-sm border border-gray-100">
-                        <div className="w-12 h-12 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center text-xl font-bold !mx-auto !mb-4">2</div>
-                        <h3 className="text-xl font-semibold !mb-2">ค้นหาบริษัท</h3>
-                        <p className="text-gray-600">เลือกดูรายชื่อบริษัทและตำแหน่งงานที่ตรงกับสายอาชีพคุณ</p>
-                        </div>
-
-                        <div className="bg-white !p-8 rounded-xl shadow-sm border border-gray-100">
-                        <div className="w-12 h-12 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center text-xl font-bold !mx-auto !mb-4">3</div>
-                        <h3 className="text-xl font-semibold !mb-2">จองคิวสัมภาษณ์</h3>
-                        <p className="text-gray-600">เลือกช่วงเวลาที่สะดวกและรอสัมภาษณ์ออนไลน์ผ่านระบบได้เลย</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
+  return (
+    <div className="min-h-screen bg-white">
+      <section className="bg-orange-100 !px-4 !py-20 text-center">
+        <div className="!mx-auto !mt-10 max-w-4xl">
+          <h1 className="!mb-6 text-5xl font-extrabold tracking-tight text-gray-900">
+            Unlock Opportunities with Leading Companies{' '}
+            <br className="hidden md:block" /> at
+            <span className="text-orange-600"> Online Job Fair</span>
+          </h1>
+          <p className="!mb-10 text-xl text-gray-600">
+            Live video interviews directly with HR. Convenient, fast, no travel
+            required.
+          </p>
+          <div className="flex justify-center !gap-4">
+            <Link href="/company">
+              <button className="rounded-full bg-orange-600 !px-8 !py-3 font-semibold text-white shadow-lg transition hover:bg-orange-700">
+                View Participating Companies
+              </button>
+            </Link>
+            <Link href="/my-bookings">
+              <button className="rounded-full border border-orange-600 bg-white !px-8 !py-3 font-semibold text-orange-600 shadow-sm transition hover:bg-orange-50">
+                Book an Interview
+              </button>
+            </Link>
+          </div>
         </div>
-    );
+      </section>
+      <section className="bg-gray-50 !px-4 !py-20">
+        <div className="!mx-auto max-w-6xl text-center">
+          <h2 className="!mb-12 text-3xl font-bold text-gray-900">
+            Join in 3 easy steps
+          </h2>
+          <div className="grid gap-8 md:grid-cols-3">
+            <div className="rounded-xl border border-gray-100 bg-white !p-8 shadow-sm">
+              <div className="!mx-auto !mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-orange-100 text-xl font-bold text-orange-600">
+                1
+              </div>
+              <h3 className="!mb-2 text-xl font-semibold">Register</h3>
+              <p className="text-gray-600">
+                Create an account and complete your profile.
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-gray-100 bg-white !p-8 shadow-sm">
+              <div className="!mx-auto !mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-orange-100 text-xl font-bold text-orange-600">
+                2
+              </div>
+              <h3 className="!mb-2 text-xl font-semibold">Find Companies</h3>
+              <p className="text-gray-600">
+                Browse the list of companies and positions that match your
+                career path.
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-gray-100 bg-white !p-8 shadow-sm">
+              <div className="!mx-auto !mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-orange-100 text-xl font-bold text-orange-600">
+                3
+              </div>
+              <h3 className="!mb-2 text-xl font-semibold">Book Interview</h3>
+              <p className="text-gray-600">
+                Choose a convenient time slot and wait for your online
+                interview.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
 }

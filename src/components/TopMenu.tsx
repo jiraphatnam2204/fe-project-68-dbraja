@@ -1,30 +1,34 @@
-import TopMenuItem from "./TopMenuItem";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/app/api/auth/[...nextauth]/authOptions";
-import Link from "next/link";
+import TopMenuItem from './TopMenuItem';
+import { getServerSession } from 'next-auth';
+import { authOptions } from '@/app/api/auth/[...nextauth]/authOptions';
+import Link from 'next/link';
+import { APP_CONFIG } from '@/config/constants';
 
 export default async function TopMenu() {
   const session = await getServerSession(authOptions);
 
   return (
-    <div className="h-[50px] bg-white fixed top-0 left-0 right-0 z-30 border-t border-b border-gray-200 flex flex-row justify-between items-center px-4 text-black">
+    <div className="fixed top-0 right-0 left-0 z-30 flex h-[50px] flex-row items-center justify-between border-t border-b border-gray-200 bg-white px-4 text-black">
       <Link href="/" className="no-underline">
-        <div className="text-xl font-bold text-orange-600 !mx-5">
-          JobFair
-          <span className="text-gray-800">2022</span>
+        <div className="!mx-5 text-xl font-bold text-orange-600">
+          {APP_CONFIG.NAME}
+          <span className="text-gray-800">{APP_CONFIG.YEAR}</span>
         </div>
       </Link>
 
-      <div className="flex items-center h-full !gap-4 !mx-5">
-        <TopMenuItem title="บริษัท" pageRef="/companies" />
-        <TopMenuItem title="คิวสัมภาษณ์ที่จองไว้" pageRef="/myregistrations" />
+      <div className="!mx-5 flex h-full items-center !gap-4">
+        <TopMenuItem title="Companies" pageRef="/company" />
+        <TopMenuItem title="My Bookings" pageRef="/my-bookings" />
+        {session?.user.role === 'admin' && (
+          <TopMenuItem title="Stats" pageRef="/admin/stats" />
+        )}
         {session ? (
           <>
             <Link
               href="/api/auth/signout?callbackUrl=/"
               className="no-underline"
             >
-              <div className="bg-gray-100 text-gray-700 text-sm font-medium !px-4 !py-2 rounded-full hover:bg-red-50 hover:text-red-600 transition-all">
+              <div className="rounded-full bg-gray-100 !px-4 !py-2 text-sm font-medium text-gray-700 transition-all hover:bg-red-50 hover:text-red-600">
                 Sign-Out of {session.user?.name}
               </div>
             </Link>
@@ -35,13 +39,13 @@ export default async function TopMenu() {
               href="/api/auth/signin?callbackUrl=/"
               className="no-underline"
             >
-              <div className="text-orange-600 bg-orange-50 text-sm font-semibold !px-5 !py-2 rounded-full hover:bg-orange-100 transition-colors">
+              <div className="rounded-full bg-orange-50 !px-5 !py-2 text-sm font-semibold text-orange-600 transition-colors hover:bg-orange-100">
                 Sign-In
               </div>
             </Link>
 
             <Link href="/register" className="no-underline">
-              <div className="text-white bg-orange-600 text-sm font-semibold !px-5 !py-2 rounded-full shadow-sm hover:bg-orange-700 hover:shadow-md transition-all">
+              <div className="rounded-full bg-orange-600 !px-5 !py-2 text-sm font-semibold text-white shadow-sm transition-all hover:bg-orange-700 hover:shadow-md">
                 Register
               </div>
             </Link>

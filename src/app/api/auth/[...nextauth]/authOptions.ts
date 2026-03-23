@@ -1,69 +1,69 @@
-import { AuthOptions } from "next-auth";
-import CredentialsProvider  from "next-auth/providers/credentials";
-import userLogin from "@/libs/userLogin";
-import getUserProfile from "@/libs/getUserProfile";
+import { AuthOptions } from 'next-auth';
+import CredentialsProvider from 'next-auth/providers/credentials';
+import userLogin from '@/libs/userLogin';
+import getUserProfile from '@/libs/getUserProfile';
 
 export const authOptions: AuthOptions = {
-    providers: [
-        CredentialsProvider({
-            // The name to display on the sign in form (e.g. "Sign in with...")
-            name: "Credentials",
-            // `credentials` is used to generate a form on the sign in page.
-            // You can specify which fields should be submitted, by adding keys to the `credentials` object.
-            // e.g. domain, username, password, 2FA token, etc.
-            // You can pass any HTML attribute to the <input> tag through the object.
-            credentials: {
-            email: { label: "Email", type: "email", placeholder: "email" },
-            password: { label: "Password", type: "password" }
-            },
-            async authorize(credentials, req) {
-            
-            if(!credentials) return null;
-            const user = await userLogin(credentials.email, credentials.password);
-           
-            if (user && user.token) {
-                // Any object returned will be saved in `user` property of the JWT
-                const profileResponse = await getUserProfile(user.token);
-                
-                if(profileResponse && profileResponse.data) {
-                    return {
-                        id: profileResponse.data.id,
-                        name: profileResponse.data.name,
-                        email: profileResponse.data.email,
-                        role: profileResponse.data.role,
-                        token: user.token
-                    } as any
-                }
-            } else {
-                // If you return null then an error will be displayed advising the user to check their details.
-                return null
+  providers: [
+    CredentialsProvider({
+      // The name to display on the sign in form (e.g. "Sign in with...")
+      name: 'Credentials',
+      // `credentials` is used to generate a form on the sign in page.
+      // You can specify which fields should be submitted, by adding keys to the `credentials` object.
+      // e.g. domain, username, password, 2FA token, etc.
+      // You can pass any HTML attribute to the <input> tag through the object.
+      credentials: {
+        email: { label: 'Email', type: 'email', placeholder: 'email' },
+        password: { label: 'Password', type: 'password' },
+      },
+      async authorize(credentials, req) {
+        if (!credentials) return null;
+        const user = await userLogin(credentials.email, credentials.password);
 
-                // You can also Reject this callback with an Error thus the user will be sent to the error page with the error message as a query parameter
-                }
-            }
-        })
-    ],
-    session: { strategy: "jwt" },
-    callbacks: {
-        async jwt({ token, user }) {
-            if (user) {
-                token._id = user.id;
-                token.name = user.name;
-                token.email = user.email;
-                token.role = (user as any).role;
-                token.token = (user as any).token;
-            }
-            return token;
-        },
-        async session({ session, token }) {
-            session.user = {
-                _id: token._id,
-                name: token.name,
-                email: token.email,
-                role: token.role,
-                token: token.token,
-            } as any;
-            return session;
+        if (user && user.token) {
+          // Any object returned will be saved in `user` property of the JWT
+          const profileResponse = await getUserProfile(user.token);
+
+          if (profileResponse && profileResponse.data) {
+            return {
+              id: profileResponse.data.id,
+              name: profileResponse.data.name,
+              email: profileResponse.data.email,
+              role: profileResponse.data.role,
+              token: user.token,
+            };
+          }
+        } else {
+          // If you return null then an error will be displayed advising the user to check their details.
+          return null;
+
+          // You can also Reject this callback with an Error thus the user will be sent to the error page with the error message as a query parameter
         }
-    }
-}
+        return null;
+      },
+    }),
+  ],
+  session: { strategy: 'jwt' },
+  callbacks: {
+    async jwt({ token, user }) {
+      if (user) {
+        token._id = user.id;
+        token.name = user.name;
+        token.email = user.email;
+        token.role = user.role;
+        token.token = user.token;
+      }
+      return token;
+    },
+    async session({ session, token }) {
+      session.user = {
+        _id: token._id,
+        name: token.name,
+        email: token.email,
+        role: token.role,
+        token: token.token,
+      };
+      return session;
+    },
+  },
+};

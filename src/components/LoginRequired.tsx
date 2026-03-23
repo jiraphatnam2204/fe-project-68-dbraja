@@ -1,23 +1,25 @@
-import Link from "next/link";
+import Link from 'next/link';
 
 interface Props {
-    callbackUrl?: string;
+  callbackUrl?: string;
 }
 
-export default function LoginRequired({ callbackUrl = "/" }: Props) {
-    return (
-        <div className="min-h-screen bg-orange-50 pt-[70px] flex items-center justify-center px-4">
-            <div className="bg-white rounded-2xl shadow-sm border border-orange-100 p-8 max-w-sm w-full text-center">
-                <div className="text-5xl mb-4">🔒</div>
-                <h2 className="text-lg font-bold text-gray-900 mb-2">กรุณาเข้าสู่ระบบ</h2>
-                <p className="text-gray-500 text-sm mb-6">คุณต้องเข้าสู่ระบบก่อนจึงจะดำเนินการได้</p>
-                <Link
-                    href={`/api/auth/signin?callbackUrl=${callbackUrl}`}
-                    className="block w-full bg-orange-500 text-white font-semibold py-3 rounded-xl hover:bg-orange-600 transition-colors text-sm"
-                >
-                    เข้าสู่ระบบ
-                </Link>
-            </div>
-        </div>
-    );
+export default function LoginRequired({ callbackUrl = '/' }: Props) {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-orange-50 px-4 pt-[70px]">
+      <div className="w-full max-w-sm rounded-2xl border border-orange-100 bg-white p-8 text-center shadow-sm">
+        <div className="mb-4 text-5xl">🔒</div>
+        <h2 className="mb-2 text-lg font-bold text-gray-900">Login Required</h2>
+        <p className="mb-6 text-sm text-gray-500">
+          You must sign in before you can proceed.
+        </p>
+        <Link
+          href={`/api/auth/signin?callbackUrl=${callbackUrl}`}
+          className="block w-full rounded-xl bg-orange-500 py-3 text-sm font-semibold text-white transition-colors hover:bg-orange-600"
+        >
+          Sign In
+        </Link>
+      </div>
+    </div>
+  );
 }
