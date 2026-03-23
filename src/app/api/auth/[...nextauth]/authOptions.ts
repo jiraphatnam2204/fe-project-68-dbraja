@@ -31,7 +31,7 @@ export const authOptions: AuthOptions = {
               email: profileResponse.data.email,
               role: profileResponse.data.role,
               token: user.token,
-            };
+            } ;
           }
         } else {
           // If you return null then an error will be displayed advising the user to check their details.

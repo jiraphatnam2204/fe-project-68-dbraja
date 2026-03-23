@@ -8,20 +8,20 @@ export default async function TopMenu() {
   const session = await getServerSession(authOptions);
 
   return (
-    <div className="fixed top-0 right-0 left-0 z-30 flex h-[50px] flex-row items-center justify-between border-t border-b border-gray-200 bg-white px-4 text-black">
+    <div className="fixed top-0 right-0 left-0 z-30 flex h-[50px] flex-row items-center justify-between border-t border-b border-gray-200 bg-white !px-4 text-black">
       <Link href="/" className="no-underline">
-        <div className="!mx-5 text-xl font-bold text-orange-600">
+        <div className="text-xl font-bold text-orange-600">
           {APP_CONFIG.NAME}
           <span className="text-gray-800">{APP_CONFIG.YEAR}</span>
         </div>
       </Link>
 
-      <div className="!mx-5 flex h-full items-center !gap-4">
+      <div className="flex h-full items-center !gap-4">
         <TopMenuItem title="Companies" pageRef="/company" />
         <TopMenuItem title="My Bookings" pageRef="/my-bookings" />
-        {session?.user.role === 'admin' && (
+        {session?.user.role === 'admin' ? (
           <TopMenuItem title="Stats" pageRef="/admin/stats" />
-        )}
+        ) : null}
         {session ? (
           <>
             <Link
