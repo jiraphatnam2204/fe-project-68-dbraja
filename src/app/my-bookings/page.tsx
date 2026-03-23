@@ -24,7 +24,7 @@ export default async function MyRegistrationsPage() {
     error = 'Failed to load registration data';
   }
 
-  console.log(session.user.role);
+  // console.log(session.user.role);
 
   return (
     <div className="min-h-screen bg-orange-50 px-4 pt-[70px] pb-16">
