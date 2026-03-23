@@ -24,6 +24,8 @@ export default async function MyRegistrationsPage() {
     error = 'Failed to load registration data';
   }
 
+  // console.log(session.user.role);
+
   return (
     <div className="min-h-screen bg-orange-50 px-4 pt-[70px] pb-16">
       <div className="mx-auto max-w-3xl">
@@ -38,9 +40,11 @@ export default async function MyRegistrationsPage() {
                 <h1 className="text-2xl font-extrabold text-gray-900">
                   {session.user.name}
                 </h1>
-                <span className="rounded-full bg-orange-100 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-orange-600 uppercase">
-                  {session.user.role}
-                </span>
+                {session.user.role === 'admin' && (
+                  <span className="rounded-full bg-orange-100 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-orange-600 uppercase">
+                    {session.user.role}
+                  </span>
+                )}
               </div>
               <p className="text-sm font-medium text-gray-500">
                 {session.user.email}
@@ -88,6 +92,7 @@ export default async function MyRegistrationsPage() {
           <MyRegistrationsClient
             registrations={registrations}
             token={session.user.token}
+            currentUserRole={session.user.role}
           />
         )}
       </div>
