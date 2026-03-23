@@ -2,7 +2,6 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import userRegister from '@/libs/userRegister';
-import LoginRequired from '@/components/LoginRequired';
 
 export default function Register() {
   const [name, setName] = useState('');
@@ -53,11 +52,11 @@ export default function Register() {
   };
 
   const handleGoToLogin = () => {
-    router.push('/api/auth/signin');
+    router.push('/login');
   };
 
   return (
-    <div className="flex items-center justify-center bg-gray-50 !py-5">
+    <div className="flex min-h-[calc(100vh-80px)] items-center justify-center bg-orange-50 !py-5">
       {showSuccessModal ? (
         <div className="bg-opacity-50 absolute inset-0 z-50 flex items-center justify-center bg-black backdrop-blur-sm">
           <div className="animate-fade-in-up w-full max-w-sm rounded-xl bg-white !p-8 text-center shadow-2xl">
