@@ -1,3 +1,5 @@
+vercel : https://fe-project-68-dbraja.vercel.app
+
 # Job Fair App
 
 A modern, full-stack web application designed for online job fairs, allowing candidates to explore leading companies and book video interviews directly with HR.
