@@ -9,11 +9,13 @@ import { APP_CONFIG } from '@/config/constants';
 interface Props {
   registrations: Registration[];
   token: string;
+  currentUserRole?: string;
 }
 
 export default function MyRegistrationsClient({
   registrations: initial,
   token,
+  currentUserRole,
 }: Props) {
   const [registrations, setRegistrations] = useState<Registration[]>(initial);
   const [cancelingId, setCancelingId] = useState<string | null>(null);
@@ -175,6 +177,14 @@ export default function MyRegistrationsClient({
               ? reg.user.name
               : null) || 'Unknown User';
 
+          const registrantRole =
+            typeof reg.user === 'object' && reg.user !== null
+              ? reg.user.role
+              : null;
+
+          // console.log("Component Data:", { registrantName, registrantId, currentUserRole });
+          // console.log(reg.user);
+
           return (
             <div
               key={reg._id}
@@ -246,12 +256,15 @@ export default function MyRegistrationsClient({
                             {registrantName ? (
                               <>
                                 {registrantName}{' '}
-                                <span className="text-xs font-normal text-gray-400">
-                                  ({registrantId})
-                                </span>
+                                {currentUserRole === 'admin' &&
+                                  registrantRole && (
+                                    <span className="text-[10px] font-normal text-gray-400 uppercase">
+                                      ({registrantRole})
+                                    </span>
+                                  )}
                               </>
                             ) : (
-                              `User ID: ${registrantId || 'Unknown ID'}`
+                              <>User ID: {registrantId || 'Unknown ID'}</>
                             )}
                           </span>
                         </span>
