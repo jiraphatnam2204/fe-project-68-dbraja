@@ -59,7 +59,7 @@ export default function RegisterCompanyPage({ params }: Props) {
   }
 
   if (status === 'unauthenticated') {
-    return <LoginRequired callbackUrl={`/company/${id}/book`} />;
+    return <LoginRequired/>;
   }
 
   return (

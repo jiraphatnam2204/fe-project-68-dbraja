@@ -1,10 +1,6 @@
 import Link from 'next/link';
 
-interface Props {
-  callbackUrl?: string;
-}
-
-export default function LoginRequired({ callbackUrl = '/' }: Props) {
+export default function LoginRequired() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-orange-50 px-4 pt-[70px]">
       <div className="w-full max-w-sm rounded-2xl border border-orange-100 bg-white p-8 text-center shadow-sm">
@@ -14,7 +10,7 @@ export default function LoginRequired({ callbackUrl = '/' }: Props) {
           You must sign in before you can proceed.
         </p>
         <Link
-          href={`/api/auth/signin?callbackUrl=${callbackUrl}`}
+          href="/login"
           className="block w-full rounded-xl bg-orange-500 py-3 text-sm font-semibold text-white transition-colors hover:bg-orange-600"
         >
           Sign In
