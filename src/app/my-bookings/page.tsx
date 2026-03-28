@@ -10,7 +10,7 @@ export default async function MyRegistrationsPage() {
   const session = await getServerSession(authOptions);
 
   if (!session) {
-    return <LoginRequired callbackUrl="/my-bookings" />;
+    return <LoginRequired />;
   }
 
   let registrations: Registration[] = [];

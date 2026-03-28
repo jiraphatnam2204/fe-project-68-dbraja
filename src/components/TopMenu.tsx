@@ -3,6 +3,7 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/app/api/auth/[...nextauth]/authOptions';
 import Link from 'next/link';
 import { APP_CONFIG } from '@/config/constants';
+import SignOutButton from './SignOutButton';
 
 export default async function TopMenu() {
   const session = await getServerSession(authOptions);
@@ -24,19 +25,12 @@ export default async function TopMenu() {
         ) : null}
         {session ? (
           <>
-            <Link
-              href="/api/auth/signout?callbackUrl=/"
-              className="no-underline"
-            >
-              <div className="rounded-full bg-gray-100 !px-4 !py-2 text-sm font-medium text-gray-700 transition-all hover:bg-red-50 hover:text-red-600">
-                Sign-Out of {session.user?.name}
-              </div>
-            </Link>
+            <SignOutButton userName={session.user.name} />
           </>
         ) : (
           <div className="flex items-center gap-3">
             <Link
-              href="/api/auth/signin?callbackUrl=/"
+              href="/login"
               className="no-underline"
             >
               <div className="rounded-full bg-orange-50 !px-5 !py-2 text-sm font-semibold text-orange-600 transition-colors hover:bg-orange-100">

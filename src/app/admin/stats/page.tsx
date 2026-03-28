@@ -3,7 +3,6 @@ import { authOptions } from '@/app/api/auth/[...nextauth]/authOptions';
 import getRegistrationStats from '@/libs/getRegistrationStats';
 import { redirect } from 'next/navigation';
 import { RegistrationStats } from '@/types/common';
-import { stat } from 'fs';
 
 export default async function AdminStatsPage() {
   const session = await getServerSession(authOptions);
