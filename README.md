@@ -1,4 +1,4 @@
-# Job Fair App
+# Online Job Fair Registration
 
 Frontend web app for a Job Fair platform where users can browse participating companies, book interview slots, and manage registrations.
 
