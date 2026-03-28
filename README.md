@@ -1,71 +1,147 @@
-vercel : https://fe-project-68-dbraja.vercel.app
-
 # Job Fair App
 
-A modern, full-stack web application designed for online job fairs, allowing candidates to explore leading companies and book video interviews directly with HR.
+Frontend web app for a Job Fair platform where users can browse participating companies, book interview slots, and manage registrations.
 
-## 🚀 Features
+Live demo: https://fe-project-68-dbraja.vercel.app
 
-- **User Authentication**: Secure sign-up and login powered by NextAuth.js.
-- **Company Discovery**: Browse participating companies and view detailed information about their opportunities.
-- **Interview Booking**: Easy-to-use registration system for booking interview slots.
-- **Personal Dashboard**: Manage your bookings, update details, or cancel registrations.
-- **Admin Statistics**: Comprehensive dashboard for administrators to monitor registration stats and company performance.
-- **Responsive Design**: Fully responsive UI built with Tailwind CSS and Material UI.
+## Features
 
-## 🛠️ Tech Stack
+- Credentials-based authentication with NextAuth.
+- Company listing and company detail pages.
+- Booking flow with date selection and validation.
+- My Bookings page for viewing, editing, and cancelling registrations.
+- Admin-only statistics page for registration insights.
+- Responsive UI built with Tailwind CSS and selected MUI components.
 
-- **Framework**: [Next.js 15](https://nextjs.org/) (App Router)
-- **Language**: [TypeScript](https://www.typescriptlang.org/)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/) & [Material UI (MUI)](https://mui.com/)
-- **State Management**: [Redux Toolkit](https://redux-toolkit.js.org/) with Redux Persist
-- **Authentication**: [NextAuth.js](https://next-auth.js.org/)
-- **Database**: [MongoDB](https://www.mongodb.com/) (via Mongoose)
+## Tech Stack
 
-## 📦 Installation
+- Next.js 15 (App Router)
+- React 19
+- TypeScript
+- NextAuth.js (JWT session strategy)
+- Tailwind CSS 4
+- MUI (Material UI)
+- Jest + Testing Library (unit/integration test setup)
+- Cypress (E2E testing)
 
-1.  **Clone the repository:**
+## Prerequisites
 
-    ```bash
-    git clone <repository-url>
-    cd job-fair-app
-    ```
+- Node.js 18.18+ (Node.js 20 LTS recommended)
+- npm
+- A running backend API for auth, companies, and registrations
 
-2.  **Install dependencies:**
+## Getting Started
 
-    ```bash
-    npm install
-    ```
+1. Clone the repository.
 
-3.  **Set up environment variables:**
-    Create a `.env.local` file in the root directory and add the following:
+```bash
+git clone <your-repo-url>
+cd fe-project-68-dbraja
+```
 
-    ```env
-    NEXTAUTH_URL=http://localhost:3000
-    NEXTAUTH_SECRET=your_nextauth_secret
-    BACKEND_URL=your_api_backend_url
-    ```
+2. Install dependencies.
 
-4.  **Run the development server:**
-    ```bash
-    npm run dev
-    ```
-    Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+```bash
+npm install
+```
 
-## 📜 Scripts
+3. Create a `.env.local` file in the project root.
 
-- `npm run dev`: Starts the development server with Turbopack.
-- `npm run build`: Builds the application for production.
-- `npm run start`: Starts the production server.
-- `npm run lint`: Runs ESLint to check for code quality issues.
+```env
+NEXTAUTH_URL=http://localhost:3000
+NEXTAUTH_SECRET=your_random_secret
+BACKEND_URL=http://localhost:5000
+NEXT_PUBLIC_BACKEND_URL=http://localhost:5000
+```
 
-## 📁 Project Structure
+Notes:
 
-- `src/app`: Next.js App Router pages and API routes.
-- `src/components`: Reusable UI components.
-- `src/libs`: Utility functions and API interaction logic.
-- `src/providers`: React Context providers (NextAuth, Redux).
-- `src/types`: TypeScript type definitions.
-- `src/config`: Application configuration and constants.
+- The app reads backend endpoint from `NEXT_PUBLIC_BACKEND_URL` first, then falls back to `BACKEND_URL`.
+- In production, set `NEXTAUTH_URL` to your deployed frontend URL.
+
+4. Run the development server.
+
+```bash
+npm run dev
+```
+
+Open http://localhost:3000
+
+## Environment Variables
+
+| Variable                  | Required    | Description                                          |
+| ------------------------- | ----------- | ---------------------------------------------------- |
+| `NEXTAUTH_URL`            | Yes         | Public URL of this frontend app.                     |
+| `NEXTAUTH_SECRET`         | Yes         | Secret used by NextAuth for signing/encryption.      |
+| `BACKEND_URL`             | Recommended | Backend API base URL (server-side fallback).         |
+| `NEXT_PUBLIC_BACKEND_URL` | Recommended | Backend API base URL accessible in client-side code. |
+
+## Available Scripts
+
+- `npm run dev` - Start development server (Turbopack).
+- `npm run build` - Build production bundle.
+- `npm run start` - Run production server.
+- `npm run lint` - Run ESLint.
+- `npm run test` - Run Jest tests.
+- `npm run test:watch` - Run Jest in watch mode.
+- `npm run cypress` - Open Cypress test runner.
+- `npm run e2e` - Start app and run Cypress tests.
+
+## Main Routes
+
+- `/` - Landing page.
+- `/company` - Company listing.
+- `/company/[id]` - Company details.
+- `/company/[id]/book` - Registration page for selected company.
+- `/my-bookings` - Auth-required page for user registrations.
+- `/admin/stats` - Admin-only statistics page.
+- `/register` - User registration page.
+- `/api/auth/[...nextauth]` - NextAuth API route.
+
+## Project Structure
+
+```text
+src/
+    app/
+        admin/stats/
+        api/auth/[...nextauth]/
+        company/
+        my-bookings/
+        register/
+    components/
+    config/
+    libs/
+    providers/
+    types/
+```
+
+## Authentication and Authorization
+
+- Sign-in uses NextAuth Credentials Provider.
+- Session data is stored in JWT and includes user role and backend token.
+- `/my-bookings` requires authenticated users.
+- `/admin/stats` requires users with role `admin`.
+
+## Testing
+
+- Unit/integration tests: Jest + Testing Library.
+- End-to-end tests: Cypress.
+
+Example commands:
+
+```bash
+npm run test
+npm run e2e
+```
+
+## Deployment
+
+The app is deployable on platforms like Vercel.
+
+Production checklist:
+
+- Set all required environment variables.
+- Ensure backend API CORS allows your frontend domain.
+- Verify `NEXTAUTH_URL` matches deployed URL.
 
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/ZoerMYa3)
